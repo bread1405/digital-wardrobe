@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dein Schrank</h1>
+<form method="post" enctype="multipart/form-data" class="row">
+  <label>Bild <input type="file" name="image" accept="image/*"></label>
+  <label>Beschreibung <input name="description" placeholder="blaue Jeans, gerader Schnitt"></label>
+  <label>Name (optional) <input name="name"></label>
+  <label>Kategorie <select name="category"><option value="">automatisch</option>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+  <button>Hinzufügen</button>
+</form>
+<p class="filter"><a href="{{ url_for('wardrobe') }}">Alle</a>{% for c in categories %}<a href="{{ url_for('wardrobe', category=c) }}" {% if c == cat %}aria-current="page"{% endif %}>{{ c }}</a>{% endfor %}</p>
+{% if not items %}<p>Hier ist noch nichts. Füge oben dein erstes Teil hinzu.</p>{% endif %}
+<div class="grid">{% for i in items %}<figure {% if i.in_laundry %}class="dirty"{% endif %}>
+  {% if i.image_path %}<img src="{{ url_for('uploads', name=i.image_path) }}" alt="">{% else %}<div class="swatch" style="background:{{ i.color_hex }}"></div>{% endif %}
+  <figcaption>{{ i.name }}<br><small>{{ i.category }}, {{ i.color_name }}, {{ i.wear_count }}× getragen</small></figcaption>
+  <form method="post" action="{{ url_for('item_action', item_id=i.id, action='laundry') }}"><button aria-pressed="{{ 'true' if i.in_laundry else 'false' }}">{{ 'In der Wäsche ✓' if i.in_laundry else 'In die Wäsche' }}</button></form>
+  <details><summary>Bearbeiten</summary>
+    <form method="post" action="{{ url_for('item_action', item_id=i.id, action='edit') }}">
+      <label>Name <input name="name" value="{{ i.name }}" required></label>
+      <label>Kategorie <select name="category">{% for c in categories %}<option {% if c == i.category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+      <label>Farbe <input type="color" name="color_hex" value="{{ i.color_hex }}"></label>
+      <label>Farbname <input name="color_name" value="{{ i.color_name }}"></label>
+      <label>Wärme (1–5) <input type="number" min="1" max="5" name="warmth" value="{{ i.warmth }}"></label>
+      <label>Formalität (1–5) <input type="number" min="1" max="5" name="formality" value="{{ i.formality }}"></label>
+      <label>Notizen <input name="notes" value="{{ i.notes }}"></label>
+      <button>Speichern</button>
+    </form>
+    <form method="post" action="{{ url_for('item_action', item_id=i.id, action='delete') }}" onsubmit="return confirm('Teil wirklich löschen?')"><button>Löschen</button></form>
+  </details>
+</figure>{% endfor %}</div>
+{% endblock %}

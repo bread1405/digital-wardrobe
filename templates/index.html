@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ weather.temp|round|int }} °C, {{ weather.desc }}</h1>
+<p>{{ weather.city }}, {{ weather.daytime }}, Wind {{ weather.wind }} m/s{% if weather.rain %}, Regen{% endif %}{% if weather.mock %} (Mock-Wetter){% endif %}</p>
+<form method="post" action="{{ url_for('index') }}" class="row">
+  <label>Anlass <select name="occasion">{% for o in occasions %}<option {% if o == occasion %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
+  <label>Ort <input name="city" value="{{ city }}"></label>
+  <label>Wunsch (optional) <input name="wish" value="{{ request.form.get('wish','') }}" placeholder="z. B. viel zu Fuß unterwegs"></label>
+  <button>Outfits vorschlagen</button>
+</form>
+{% if note %}<p class="note">{{ note }}</p>{% endif %}
+{% if outfits is not none and not outfits %}<p>Kein komplettes Outfit möglich. Du brauchst mindestens ein sauberes Oberteil und eine Hose oder einen Rock.</p>{% endif %}
+{% for o in outfits or [] %}
+<form method="post" action="{{ url_for('wear') }}" class="outfit">
+  <h2>Outfit {{ loop.index }}</h2>
+  <div class="strip">{% for p in o.parts %}<i style="background:{{ p.color_hex }}"></i>{% endfor %}</div>
+  <div class="grid">{% for p in o.parts %}<figure>
+    {% if p.image_path %}<img src="{{ url_for('uploads', name=p.image_path) }}" alt="">{% else %}<div class="swatch" style="background:{{ p.color_hex }}"></div>{% endif %}
+    <figcaption>{{ p.name }}</figcaption><input type="hidden" name="ids" value="{{ p.id }}">
+    <label><input type="checkbox" name="wash" value="{{ p.id }}" {% if p.category in ['Oberteil','Hose/Rock','Layering'] %}checked{% endif %}> in die Wäsche</label>
+  </figure>{% endfor %}</div>
+  <p>{{ o.farbe }}</p><p>{{ o.passung }}</p>
+  <button>Outfit anziehen</button>
+</form>{% endfor %}
+{% endblock %}

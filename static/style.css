@@ -1,0 +1,18 @@
+:root{color-scheme:light dark;--bg:#f3f5f7;--card:#fff;--ink:#18202b;--line:#cbd2db;--accent:#31518f}
+@media (prefers-color-scheme:dark){:root{--bg:#141922;--card:#1e2531;--ink:#e8ecf2;--line:#3a4556;--accent:#9bb8f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+nav{display:flex;gap:1.5rem;padding:1rem;border-bottom:6px solid var(--line)} /* Kleiderstange */
+nav strong{margin-right:auto}a{color:var(--accent)}
+main{max-width:60rem;margin:auto;padding:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+label{display:block;font-size:.9rem}
+input,select,button{font:inherit;padding:.4rem .6rem;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);max-width:100%}
+button{cursor:pointer;border-color:var(--accent);margin-top:.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:1rem;align-items:start}
+figure{margin:0;background:var(--card);padding:.6rem;border-top:3px solid var(--line)}
+figure img,.swatch{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.dirty img,.dirty .swatch{opacity:.35}
+.outfit{margin:2rem 0}.strip{display:flex;height:14px;margin-bottom:1rem}.strip i{flex:1}
+.note{border-left:4px solid var(--accent);padding-left:.75rem}
+.filter{display:flex;flex-wrap:wrap;gap:1rem}[aria-current]{font-weight:700}

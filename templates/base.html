@@ -1,0 +1,5 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Wardrobe</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav><strong>Smart Wardrobe</strong><a href="{{ url_for('index') }}">Heute</a><a href="{{ url_for('wardrobe') }}">Schrank</a></nav>
+<main>{% for m in get_flashed_messages() %}<p class="note">{{ m }}</p>{% endfor %}{% block content %}{% endblock %}</main></body></html>
